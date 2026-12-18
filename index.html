@@ -774,6 +774,15 @@ document.addEventListener("change",e=>{const t=e.target;
   img.onerror=()=>msg.textContent="تعذّر قراءة الصورة.";img.src=URL.createObjectURL(file)}});
 
 
+
+/* ---------- visit counter (Google Sheet + Apps Script, like the Qudrat site) ---------- */
+const COUNTER_URL="https://script.google.com/macros/s/AKfycbxJ2CACpAen3yZC455NZFBXmCtZiTwslU-73MzGhVemjmioYqeSICh6L3x5yQ6XFC1D/exec";   // the Apps Script web-app link goes here
+(function countVisit(){if(window.LEAGUE_ADMIN||!COUNTER_URL)return;try{
+ if(localStorage.getItem("league-nocount"))return;                 // the organisers' own devices are not counted
+ const last=+(sessionStorage.getItem("league-lvt")||0);if(Date.now()-last<30*60000)return;sessionStorage.setItem("league-lvt",String(Date.now()));
+ const first=!localStorage.getItem("league-lv");localStorage.setItem("league-lv","1");
+ const d=matchMedia("(pointer:coarse)").matches?"m":"d";
+ fetch(COUNTER_URL+"?p=home&u="+(first?1:0)+"&d="+d,{mode:"no-cors"}).catch(()=>{})}catch(e){}})();
 /* ---------- champions celebration ---------- */
 function finalOf(g){const R=compute(g),m=M(g,"F"),p=M(g,"Fp"),me=R.f.w==R.s1.w,x=n(m.h),y=n(m.a);
  const pen=x!==null&&x==y&&n(p.h)!==null?(me?p.h+"–"+p.a:p.a+"–"+p.h):"";

@@ -380,6 +380,12 @@ img{max-width:100%}
 @keyframes celIn{from{opacity:0}to{opacity:1}}@keyframes celOut{to{opacity:0}}
 @keyframes pop{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.trophy.won svg,.trophy.won b,.cel,.cel .beams,.celcup svg,.celc{animation:none}}
+.vk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.vk .card small{display:block;color:var(--muted);font-size:12px}.vk .card b{font-family:var(--f-display);font-weight:400;font-size:34px;color:var(--gold);font-variant-numeric:tabular-nums}
+.vbar{height:10px;border-radius:5px;background:#06100a;overflow:hidden;margin:6px 0}.vbar i{display:block;height:100%;background:var(--gold)}
+.vday{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.vtrack{height:12px;border-radius:6px;background:#06100a;overflow:hidden;display:flex;justify-content:flex-start}.vtrack i{display:block;height:100%;background:var(--win);border-radius:6px}
+.vday b{text-align:left;font-variant-numeric:tabular-nums}
 </style>
 <style>html,body{margin:0}</style>
 </head>
@@ -470,7 +476,7 @@ function absorb(d){const b=blank();S.grades=d.grades||b.grades;S.cup=d.cup||b.cu
  for(const g of GK){S.grades[g] ||= b.grades[g]}PHOTOS=S.photos}
 async function fetchRemote(){const r=await fetch("results.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
 function stamp(){if(!S.updated)return "";try{return " · آخر تحديث "+new Date(S.updated).toLocaleString("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
-async function load(){if(ADMIN){let loc=null;try{loc=JSON.parse(localStorage.getItem(LSK))}catch(e){}
+async function load(){if(ADMIN){try{localStorage.setItem("league-nocount","1")}catch(e){}let loc=null;try{loc=JSON.parse(localStorage.getItem(LSK))}catch(e){}
   let rem=null;try{rem=await fetchRemote()}catch(e){}
   if(loc&&(!rem||(loc.updated||"")>(rem.updated||""))){absorb(loc);DIRTY=true;live(rem?"تعمل على نسخة هذا الجهاز، وفيها تعديلات أحدث من المنشورة لم تُرفع بعد. نزّل الملف وارفعه لينشر.":"تعمل على نسخة هذا الجهاز (تعذّر الوصول إلى النسخة المنشورة).")}
   else if(rem){if(loc){try{localStorage.setItem(LSK+"-old",JSON.stringify(loc));localStorage.removeItem(LSK)}catch(e){}}absorb(rem);DIRTY=false;live(loc?"حُمّلت النسخة المنشورة لأنها أحدث من نسخة هذا الجهاز القديمة.":"حُمّلت النتائج المنشورة حاليًا.")}
@@ -682,7 +688,7 @@ function mrow(g,id,a,b,label){const m=M(g,id);return `<div class="m"><span class
  <div class="meta"><span>${label}</span><input aria-label="ملاحظة الموعد" placeholder="ملاحظة: الحصة / الملعب" data-p="${g}|${id}" data-s="d" value="${esc(m.d||"")}"></div>${woSel(g+"|"+id,m,a,b)}${scorerBox(g+"|"+id,a,b,m)}${detailsBox(g+"|"+id)}`}
 function pen(g,id,a,b){const p=M(g,id);return `<div class="pen">ركلات الترجيح: ${esc(tname(a))} ${inp(g+"|"+id,"h",p.h)} – ${inp(g+"|"+id,"a",p.a)} ${esc(tname(b))}</div>`}
 function grpCard(g,i,a,b,r,extra=""){return `<div class="card grp"><div class="gh"><h3>المجموعة ${i}</h3><span class="badge ${r&&r.w?"":"wait"}">${r&&r.w?"المتأهل: "+esc(tname(r.w)):"لم تُحسم"}</span></div>${extra}${mrow(g,"G"+i+"a",a,b,"ذهاب")}${mrow(g,"G"+i+"b",b,a,"إياب")}${r&&r.tied?pen(g,"G"+i+"p",a,b):""}</div>`}
-function renderGrade(g){if(g=="ros")return rosterLists()+renderRosters();const G=GR[g],T=S.grades[g].teams,R=compute(g);
+function renderGrade(g){if(g=="vis")return renderVisits();if(g=="ros")return rosterLists()+renderRosters();const G=GR[g],T=S.grades[g].teams,R=compute(g);
  let h=rosterLists()+`<section class="sec" style="--c:${G.c}"><div><h2>${G.name}</h2><p class="note">أدخل النتيجة، فتظهر تحتها خانات الهدّافين بعدد الأهداف. والموعد وأفضل لاعب من سطر «الموعد وأفضل لاعب» تحت كل مباراة.</p></div><div class="grid">`;
  for(let i=0;i<3;i++)h+=grpCard(g,i+1,T[i*2],T[i*2+1],R.g[i]);
  let ex=`<div class="setup g4ed"><label>المتأهل المباشر<input id="g4d-${g}" data-team="${g}|6" value="${esc(T[6])}"></label><label>خصمه (فرصة ثانية)<input id="g4p-${g}" data-pick="${g}" list="dl-${g}" placeholder="فارغ = أفضل خاسر تلقائيًا" value="${esc(S.grades[g].pick||"")}"><datalist id="dl-${g}">${T.slice(0,6).map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label></div><p class="note">${R.picked?"الخصم محدد يدويًا":"الخصم يُحسب تلقائيًا: أفضل خاسر من المجموعات 1–3"}${R.best?": <b>"+esc(tname(R.best))+"</b>":"، ويظهر بعد حسم المجموعات الثلاث"}.</p>`;
@@ -736,7 +742,7 @@ function stats(){let played=0,goals=0;allMatches().forEach(m=>{if(m.done){played
 function render(){const mv=document.getElementById("mv");if(mv){mv.setAttribute("aria-pressed",MODE=="view");document.getElementById("me").setAttribute("aria-pressed",MODE=="edit")}
  stats();const tb=document.getElementById("tabs");tb.hidden=MODE=="view";
  if(MODE=="view"){const sy=window.scrollY;document.getElementById("main").innerHTML=viewAll();renderModal();tickClock();return}
- const tabs=[["g3","ثالث ثانوي"],["g2","ثاني ثانوي"],["g1","أول ثانوي"],["cup","دوري الأبطال"],["ros","قوائم اللاعبين"]];
+ const tabs=[["g3","ثالث ثانوي"],["g2","ثاني ثانوي"],["g1","أول ثانوي"],["cup","دوري الأبطال"],["ros","قوائم اللاعبين"],["vis","الزوار"]];
  tb.innerHTML=tabs.map(([k,l])=>`<button role="tab" aria-selected="${TAB==k}" data-tab="${k}">${l}</button>`).join("");
  const f=document.activeElement,fid=f&&f.id,fp=f&&f.dataset&&f.dataset.p,fs=f&&f.dataset&&f.dataset.s,ft=f&&f.dataset&&f.dataset.team;
  document.getElementById("main").innerHTML=pubCard()+(TAB=="cup"?renderCupEdit():TAB=="det"?renderDetails():renderGrade(TAB));pubState();
@@ -799,6 +805,32 @@ document.addEventListener("change",e=>{const t=e.target;{const kk=t.closest&&t.c
   img.onerror=()=>msg.textContent="تعذّر قراءة الصورة.";img.src=URL.createObjectURL(file)}});
 
 
+
+/* ---------- visit counter (Google Sheet + Apps Script, like the Qudrat site) ---------- */
+const COUNTER_URL="https://script.google.com/macros/s/AKfycbxJ2CACpAen3yZC455NZFBXmCtZiTwslU-73MzGhVemjmioYqeSICh6L3x5yQ6XFC1D/exec";   // the Apps Script web-app link goes here
+(function countVisit(){if(window.LEAGUE_ADMIN||!COUNTER_URL)return;try{
+ if(localStorage.getItem("league-nocount"))return;                 // the organisers' own devices are not counted
+ const last=+(sessionStorage.getItem("league-lvt")||0);if(Date.now()-last<30*60000)return;sessionStorage.setItem("league-lvt",String(Date.now()));
+ const first=!localStorage.getItem("league-lv");localStorage.setItem("league-lv","1");
+ const d=matchMedia("(pointer:coarse)").matches?"m":"d";
+ fetch(COUNTER_URL+"?p=home&u="+(first?1:0)+"&d="+d,{mode:"no-cors"}).catch(()=>{})}catch(e){}})();
+
+let VS=null,VS_T="";
+function loadVisits(){if(!COUNTER_URL)return;fetch(COUNTER_URL+"?summary=1&_="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(rows=>{VS=rows;VS_T=new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit"});if(MODE=="edit"&&TAB=="vis")render()}).catch(()=>{VS="err";if(TAB=="vis")render()})}
+function renderVisits(){const head=`<section class="sec" style="--c:var(--gold)"><div><h2>الزوار</h2><p class="note">يُحسب فتح الصفحة العامة مرة واحدة كل نصف ساعة لكل جهاز، ولا تُحسب زياراتك من الأجهزة التي فتحت عليها صفحة الإدارة. لا يُسجَّل أي اسم أو عنوان، فقط الوقت ونوع الجهاز وهل هي أول زيارة له.</p></div>`;
+ if(!COUNTER_URL)return head+`<div class="card"><h3>العدّاد غير مربوط بعد</h3><p class="note">أنشئ جدول Google والسكربت المرفق، ثم أرسل رابط السكربت ليُضاف إلى الصفحة.</p></div></section>`;
+ if(VS===null){loadVisits();return head+`<div class="card"><p class="note">جارٍ تحميل الأرقام…</p></div></section>`}
+ if(VS==="err")return head+`<div class="card"><p class="note">تعذّر تحميل بيانات الزوار الآن. <button class="btn ghost" data-vsref>إعادة المحاولة</button></p></div></section>`;
+ const R=VS.map(x=>({t:String(x[0]),d:String(x[0]).slice(0,10),u:+x[2],m:x[3]=="m"})),day=todayKey();
+ const wk=new Date(Date.now()-6*864e5),wks=wk.getFullYear()+"-"+String(wk.getMonth()+1).padStart(2,"0")+"-"+String(wk.getDate()).padStart(2,"0");
+ const k=[["كل الزيارات",R.length],["زوار مختلفون",R.filter(r=>r.u).length],["اليوم",R.filter(r=>r.d==day).length],["آخر 7 أيام",R.filter(r=>r.d>=wks).length]];
+ const mob=R.filter(r=>r.m).length,pc=R.length?Math.round(100*mob/R.length):0;
+ const by={};R.forEach(r=>by[r.d]=(by[r.d]||0)+1);const days=Object.keys(by).sort().slice(-14).reverse(),mx=Math.max(1,...days.map(d=>by[d]));
+ return head+`<div class="tools" style="justify-content:space-between;align-items:center"><span class="mini">آخر تحديث ${esc(VS_T)}</span><button class="btn ghost" data-vsref>↻ تحديث الأرقام</button></div>
+ <div class="vk">${k.map(([l,v])=>`<div class="card"><small>${l}</small><b>${v}</b></div>`).join("")}</div>
+ <div class="card"><h3>نوع الجهاز</h3><div class="vbar"><i style="width:${pc}%"></i></div><p class="mini">جوال ${mob} (${pc}%) · كمبيوتر ${R.length-mob} (${100-pc}%)</p></div>
+ <div class="card"><h3>الزيارات اليومية (آخر 14 يومًا)</h3>${days.length?days.map(d=>`<div class="vday"><span>${esc(fmtD(d))}</span><span class="vtrack"><i style="width:${Math.round(100*by[d]/mx)}%"></i></span><b>${by[d]}</b></div>`).join(""):`<p class="note">لا زيارات بعد.</p>`}</div></section>`}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-vsref]")){VS=null;render()}});
 /* ---------- champions celebration ---------- */
 function finalOf(g){const R=compute(g),m=M(g,"F"),p=M(g,"Fp"),me=R.f.w==R.s1.w,x=n(m.h),y=n(m.a);
  const pen=x!==null&&x==y&&n(p.h)!==null?(me?p.h+"–"+p.a:p.a+"–"+p.h):"";
