@@ -114,7 +114,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 /* champions league */
 .cl{position:relative;border-radius:22px;padding:22px 18px;overflow:hidden;border:1px solid rgba(242,193,78,.4);
  background:radial-gradient(ellipse at 50% -10%,rgba(242,193,78,.22),transparent 60%),linear-gradient(160deg,#1a1505,#0b130d 55%)}
-.cl::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -20%,rgba(242,193,78,.06) 0 6deg,transparent 6deg 14deg);pointer-events:none}
+
 .clteams{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
 @media(max-width:700px){.clteams{grid-template-columns:repeat(2,1fr)}}
 .clt{text-align:center;background:rgba(0,0,0,.35);border:1px solid rgba(242,193,78,.3);border-radius:16px;padding:12px 8px}
@@ -339,6 +339,42 @@ img{max-width:100%}
  .mvp{font-size:10.5px;padding:3px 6px;gap:4px}
  .trophy svg{width:40px;height:40px}.trophy b{font-size:18px}
 }
+
+/* ---------- champions ---------- */
+.tr.chm{background:linear-gradient(to left,rgba(242,193,78,.28),transparent)!important;opacity:1!important}
+.tr.chm .nm{color:var(--gold)}
+.tr.chm .nm::after{content:"👑";font-size:13px;margin-inline-start:2px}
+.node.cpath{border-color:rgba(242,193,78,.55);box-shadow:0 0 18px rgba(242,193,78,.16)}
+.trophy.won{display:block;margin:14px auto 0;background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:4px 8px;border-radius:14px}
+.trophy.won:hover{background:rgba(242,193,78,.08)}
+.trophy.won svg{animation:hop 2.4s ease-in-out infinite}
+.trophy.won b{display:block;font-size:26px;background:linear-gradient(90deg,#c8902a,#fff6cf,#f2c14e,#c8902a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.2s linear infinite}
+.trophy.won small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shine{to{background-position:-250% 0}}
+.cel{position:fixed;inset:0;z-index:90;overflow:hidden;background:radial-gradient(circle at 50% 28%,#3a2c0c 0,#0b1a11 45%,#040b07 80%);animation:celIn .45s ease-out}
+.cel.out{animation:celOut .35s ease-in forwards}
+.cel .beams{position:absolute;width:260vmax;height:260vmax;left:50%;top:30%;background:repeating-conic-gradient(rgba(255,214,110,.12) 0 5deg,transparent 5deg 13deg);-webkit-mask:radial-gradient(circle,#000 0 12%,transparent 45%);mask:radial-gradient(circle,#000 0 12%,transparent 45%);animation:beam 50s linear infinite;pointer-events:none}
+@keyframes beam{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.celin{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:max(28px,env(safe-area-inset-top,0px)) 16px 28px;text-align:center}
+.celcup svg{width:110px;height:110px;filter:drop-shadow(0 0 28px rgba(242,193,78,.75));animation:hop 2.4s ease-in-out infinite}
+.celt{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,8vw,68px);line-height:1;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.4),0 0 40px rgba(242,193,78,.35)}
+.celcards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}
+.celc{width:min(300px,100%);background:linear-gradient(180deg,rgba(22,48,31,.95),rgba(11,26,18,.95));border:1.5px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 30px rgba(242,193,78,.18);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.celc:nth-child(2){animation-delay:.15s}.celc:nth-child(3){animation-delay:.3s}
+.celc .shirt{width:84px;height:84px;margin:0 auto}
+.celc .shirt text{font-size:9px}
+.cl1{font-size:14px;color:var(--muted);margin-top:4px}
+.cl2{font-family:var(--f-display);font-size:40px;line-height:1.15;color:var(--c)}
+.cl3{font-size:14px;color:#d7e8dd;margin-top:6px;line-height:1.6}
+.cl3 bdi{color:var(--gold);font-weight:700}
+.cl4{font-size:13px;color:var(--gold);margin-top:6px}
+.celc .btn{margin-top:12px}
+.celx{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--chalk);border-radius:999px;padding:8px 26px;cursor:pointer}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
+@keyframes celIn{from{opacity:0}to{opacity:1}}@keyframes celOut{to{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.trophy.won svg,.trophy.won b,.cel,.cel .beams,.celcup svg,.celc{animation:none}}
 </style>
 <style>html,body{margin:0}</style>
 </head>
@@ -432,8 +468,8 @@ async function load(){if(ADMIN){let loc=null;try{loc=JSON.parse(localStorage.get
   if(loc){absorb(loc);DIRTY=true;live("تعمل على نسختك المحفوظة في هذا الجهاز. نزّل الملف وارفعه لينشر.")}
   else{try{absorb(await fetchRemote());live("حُمّلت النتائج المنشورة حاليًا.")}catch(e){live("لم أجد results.json، ابدأ من الصفر.")}}
   document.getElementById("modebar").hidden=false;MODE="edit";render();return}
- try{absorb(await fetchRemote());live("النتائج"+stamp())}catch(e){live("تعذّر تحميل النتائج، أعد تحميل الصفحة.")}render()}
-load();if(!ADMIN)setInterval(async()=>{if(MODAL)return;try{const d=await fetchRemote();if(d.updated!==S.updated){absorb(d);live("النتائج"+stamp());render()}}catch(e){}},120000);
+ try{absorb(await fetchRemote());live("النتائج"+stamp())}catch(e){live("تعذّر تحميل النتائج، أعد تحميل الصفحة.")}render();autoCel()}
+load();if(!ADMIN)setInterval(async()=>{if(MODAL)return;try{const d=await fetchRemote();if(d.updated!==S.updated){absorb(d);live("النتائج"+stamp());render();autoCel()}}catch(e){}},120000);
 function pubState(){const el=document.getElementById("pubst");if(el)el.textContent=DIRTY?"لديك تعديلات لم تُنشر بعد.":"لا تعديلات جديدة."}
 function pubCard(){return `<div class="card" style="border:1px solid var(--gold);margin-bottom:14px"><h3>نشر النتائج <span class=\"mini\" style=\"font-weight:400\">· إصدار الصفحة 21 أكتوبر</span></h3><p class="note">تعديلاتك تُحفظ في هذا الجهاز تلقائيًا. للنشر: نزّل ملف النتائج وارفعه إلى المستودع بدل الملف القديم، فيظهر للطلاب خلال دقائق. <b id="pubst"></b></p>
  <div class="tools" style="margin-top:8px"><button id="dl">تنزيل results.json</button><button id="fromsite">تحميل النسخة المنشورة</button><label class="btn ghost" style="cursor:pointer">فتح ملف من الجهاز<input type="file" accept=".json,application/json" id="openjson" hidden></label></div></div>`}
@@ -517,15 +553,15 @@ function predOpen(m){if(m.done||!m.a||!m.b)return false;if(m.dt&&new Date(m.dt).
 /* ---------- view pieces ---------- */
 function shirt(label,c){return `<svg class="shirt" viewBox="0 0 40 40" style="color:${c}" aria-hidden="true"><path d="M13 4l-9 6 4 8 4-2v20h16V16l4 2 4-8-9-6c-1 3-4 5-7 5s-6-2-7-5z" fill="currentColor"/><text x="20" y="27" text-anchor="middle">${esc(label)}</text></svg>`}
 function av(pid,name,sm){const d=pid&&PHOTOS[pid];return d?`<img class="av ${sm?"sm":""}" src="${esc(d)}" alt="${esc(name)}">`:`<span class="av ${sm?"sm":""}">${esc((name||"؟").trim().charAt(0))}</span>`}
-function tnode(g,id,score,cls,c){return `<div class="tr ${cls}"><span class="nm" ${id?`data-tm="${g}|${esc(id)}"`:""}>${shirt(tshort(id),id?(c||"var(--c)"):"var(--line)")}${esc(tname(id))}</span><span class="sc">${score??""}</span></div>`}
+function tnode(g,id,score,cls,c){return `<div class="tr ${cls}${CH[g]&&id&&id==CH[g]?" chm":""}"><span class="nm" ${id?`data-tm="${g}|${esc(id)}"`:""}>${shirt(tshort(id),id?(c||"var(--c)"):"var(--line)")}${esc(tname(id))}</span><span class="sc">${score??""}</span></div>`}
 function mvpLine(key,leg){const mv=mvpOf(key);const m=findM(key);if(!mv||!m||!m.done)return "";return `<div class="mvp" data-open="${key}">${av(mv.top.pid,mv.top.n,1)} ${leg?"أفضل لاعب "+leg:"أفضل لاعب"}: <b>${esc(mv.top.n)}</b></div>`}
 function gnode(g,i,a,b,r,extra){const k1=g+"|G"+i+"a",k2=g+"|G"+i+"b",m1=M(g,"G"+i+"a"),m2=M(g,"G"+i+"b");
  const v=[n(m1.h),n(m1.a),n(m2.h),n(m2.a)],any=v.some(x=>x!==null),A=(v[0]??0)+(v[3]??0),B=(v[1]??0)+(v[2]??0),w=r&&r.w;
  const p=M(g,"G"+i+"p"),cls=t=>!t?"tbd":w?(w==t?"win":"lose"):"";
  const woT=r&&r.wo;const info=woT?`انسحاب ${esc(tname(woT))}`:any?`${v[0]??"–"}:${v[1]??"–"} | ${v[3]??"–"}:${v[2]??"–"}${n(p.h)!==null?" · ترجيح "+p.h+":"+p.a:""}`:"ذهاب وإياب";
- return `<div class="node" data-open="${k1}"><div class="lab"><b>المجموعة ${i}${extra?" · "+extra:""}</b><span>${info}</span></div>${tnode(g,a,any?A:"",cls(a))}${tnode(g,b,any?B:"",cls(b))}${mvpLine(k1,"(ذهاب)")}${mvpLine(k2,"(إياب)")}</div>`}
+ return `<div class="node${CH[g]&&(a==CH[g]||b==CH[g])?" cpath":""}" data-open="${k1}"><div class="lab"><b>المجموعة ${i}${extra?" · "+extra:""}</b><span>${info}</span></div>${tnode(g,a,any?A:"",cls(a))}${tnode(g,b,any?B:"",cls(b))}${mvpLine(k1,"(ذهاب)")}${mvpLine(k2,"(إياب)")}</div>`}
 function snode(g,id,a,b,r,lab,fin){const m=M(g,id),x=n(m.h),y=n(m.a),p=M(g,id+"p");const cls=t=>!t?"tbd":r.w?(r.w==t?"win":"lose"):"";
- return `<div class="node ${fin?"fin":""}" data-open="${g}|${id}"><div class="lab"><b>${lab}</b><span>${m.wo?"انسحاب "+esc(tname(m.wo=="h"?a:b)):x!==null&&n(p.h)!==null?"ترجيح "+p.h+":"+p.a:esc(m.d||"")}</span></div>${tnode(g,a,x??"",cls(a))}${tnode(g,b,y??"",cls(b))}${mvpLine(g+"|"+id)}</div>`}
+ return `<div class="node ${fin?"fin":""}${CH[g]&&(a==CH[g]||b==CH[g])?" cpath":""}" data-open="${g}|${id}"><div class="lab"><b>${lab}</b><span>${m.wo?"انسحاب "+esc(tname(m.wo=="h"?a:b)):x!==null&&n(p.h)!==null?"ترجيح "+p.h+":"+p.a:esc(m.d||"")}</span></div>${tnode(g,a,x??"",cls(a))}${tnode(g,b,y??"",cls(b))}${mvpLine(g+"|"+id)}</div>`}
 const CUP=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v10c0 9-6 16-14 16S18 27 18 18z" fill="var(--gold)"/><path d="M18 12H8c0 8 4 12 11 13M46 12h10c0 8-4 12-11 13" stroke="var(--gold)" stroke-width="3" fill="none"/><rect x="28" y="34" width="8" height="10" fill="var(--gold-deep)"/><rect x="20" y="44" width="24" height="7" rx="2" fill="var(--gold)"/><rect x="16" y="51" width="32" height="5" rx="2" fill="var(--gold-deep)"/></svg>`;
 function awardsHTML(g){const A=stageAwards(g),F=funStats(g);const best=A.players[0];
  return `<div class="awards">
@@ -538,7 +574,7 @@ function viewGrade(g){const G=GR[g],T=S.grades[g].teams,R=compute(g);
  <div class="bw"><div class="pitch"><div class="br">
  <div class="col l">${gnode(g,1,T[0],T[1],R.g[0])}${gnode(g,2,T[2],T[3],R.g[1])}</div>
  <div class="col l">${snode(g,"S1",R.W[0],R.W[1],R.s1,"نصف النهائي")}</div>
- <div class="col c">${snode(g,"F",R.s1.w,R.s2.w,R.f,"النهائي",1)}<div class="trophy">${CUP}<span>بطل ${G.name}</span><b>${R.f.w?esc(tname(R.f.w)):"؟"}</b></div></div>
+ <div class="col c">${snode(g,"F",R.s1.w,R.s2.w,R.f,"النهائي",1)}${R.f.w?`<button type="button" class="trophy won" data-cel="${g}" aria-label="احتفل ببطل ${G.name}">${CUP}<span>بطل ${G.name}</span><b>${esc(tname(R.f.w))}</b><small>اضغط للاحتفال</small></button>`:`<div class="trophy">${CUP}<span>بطل ${G.name}</span><b>؟</b></div>`}</div>
  <div class="col r">${snode(g,"S2",R.W[2],R.W[3],R.s2,"نصف النهائي")}</div>
  <div class="col r">${gnode(g,3,T[4],T[5],R.g[2])}${gnode(g,4,T[6],R.best,R.g[3],R.picked?"فرصة ثانية بالقرعة":"ضد أفضل خاسر")}</div>
  </div></div></div>${awardsHTML(g)}</section>`}
@@ -567,7 +603,7 @@ function upcomingList(){const L=allMatches().filter(m=>!m.done&&m.a&&m.b&&(m.dt|
 function viewTop(){const done=allMatches().filter(m=>m.done).sort((a,b)=>(b.dt?new Date(b.dt):0)-(a.dt?new Date(a.dt):0)).slice(0,10);
  let items=done.map(m=>{const mv=mvpOf(m.key);const extra=[...badgesOf(m).filter(b=>b.t.startsWith("هاتريك")).map(b=>b.t),mv?"نجم المباراة "+mv.top.n:""].filter(Boolean).join(" · ");
   return `<span>${esc(m.gname)}: ${esc(tname(m.a))} <b dir="rtl"><bdi>${m.x}</bdi>–<bdi>${m.y}</bdi></b> ${esc(tname(m.b))}${extra?" · "+esc(extra):""}</span>`});
- if(!items.length)items=[`<span>انطلق <b>دوري المدرسة لكرة القدم</b> · 21 فصلًا وفريق المعلمين يتنافسون على كأس المدرسة</span>`,`<span>توقّع نتائج المباريات وصوّت لأفضل لاعب بعد كل مباراة</span>`];
+ items=GK.filter(g=>CH[g]).map(g=>`<span>🏆 <b>${esc(tname(CH[g]))}</b> بطل ${GR[g].name}</span>`).concat(items);if(!items.length)items=[`<span>انطلق <b>دوري المدرسة لكرة القدم</b> · 21 فصلًا وفريق المعلمين يتنافسون على كأس المدرسة</span>`,`<span>توقّع نتائج المباريات وصوّت لأفضل لاعب بعد كل مباراة</span>`];
  const run=items.join("");
  const nx=upcomingList().find(m=>m.dt&&new Date(m.dt)>Date.now());
  const cd=nx?`<div class="cd"><div><div class="mini">المباراة القادمة · ${esc(nx.gname)} · ${esc(nx.label)}</div><div class="who">${esc(tname(nx.a))}<i>ضد</i>${esc(tname(nx.b))}</div><div class="mini">${esc(fmtDT(nx.dt))}</div></div><div class="clock" id="clock" data-t="${new Date(nx.dt).getTime()}"></div></div>`:"";
@@ -592,7 +628,8 @@ function viewSchedule(){const all=allMatches().filter(m=>m.dt),und=allMatches().
  ${next.length?next.map(day).join(""):`<p class="note">لا مباريات قادمة محددة الموعد حاليًا.</p>`}
  ${past.length?`<details class="pastd"><summary>المباريات السابقة (${past.reduce((s,d)=>s+by[d].length,0)})</summary>${past.slice().reverse().map(day).join("")}</details>`:""}
  ${und?`<p class="note" style="margin-top:8px">${und} مباراة لم يُحدَّد موعدها بعد.</p>`:""}</section>`}
-function viewAll(){return viewTop()+jumpNav()+viewToday()+viewSchedule()+GK.map(viewGrade).join("")+viewCL()+
+let CH={};
+function viewAll(){CH={};GK.forEach(g=>{const w=compute(g).f.w;if(w)CH[g]=w});return viewTop()+jumpNav()+viewToday()+viewSchedule()+GK.map(viewGrade).join("")+viewCL()+
  `<section class="gsec rules" id="sec-rules"><h3>نظام الدوري</h3><ol><li>كل مرحلة: 7 فصول في 4 مجموعات، ذهاب وإياب، ويتأهل صاحب مجموع الأهداف الأعلى، وعند التساوي ركلات الترجيح.</li><li>المجموعة 4: متأهل مباشر ضد خاسر من المجموعات 1–3 يُحدَّد بالقرعة، أو أفضل خاسر (النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة).</li><li>نصف النهائي والنهائي مباراة واحدة، وعند التعادل ركلات ترجيح.</li><li>دوري الأبطال: أبطال المراحل الثلاث وفريق المعلمين، كل فريق يلعب ضد الآخرين مرة واحدة.</li><li>أفضل لاعب في المباراة: 70% تقييم المشرف (من 10) و30% نسبة أصوات الطلاب. أفضل لاعب في المرحلة هو الأكثر فوزًا بلقب أفضل لاعب في المباراة، ثم الأعلى في مجموع الدرجات.</li><li>تنطلق المباريات الساعة 9:30 صباحًا ما لم يُعلَن موعد آخر.</li></ol></section><section class="gsec rules"><h3>شروط المشاركة</h3><ol><li>يسلّم كل فصل قائمة لاعبيه إلى إدارة الدوري قبل انطلاقه، ولا يجوز تعديلها حتى نهاية الدور الأول.</li><li>لا يُسمح باللعب بالسراويل القصيرة (الشورت).</li><li>لا يُسمح باللعب حافي القدمين.</li><li>يُستبعد من الدوري بالكامل كل لاعب يرتكب مخالفة سلوكية أو أخلاقية، ولا يقتصر الاستبعاد على مباراة واحدة.</li></ol></section>`}
 
 /* ---------- modals ---------- */
@@ -736,6 +773,33 @@ document.addEventListener("change",e=>{const t=e.target;
    try{(S.photos ||= {})[pid]=d;PHOTOS=S.photos;X(EDKEY).cand[i].pid=pid;save();render();document.getElementById("phmsg").textContent="رُفعت الصورة."}catch(err){msg.textContent="تعذّر رفع الصورة. جرّب صورة أخرى."}};
   img.onerror=()=>msg.textContent="تعذّر قراءة الصورة.";img.src=URL.createObjectURL(file)}});
 
+
+/* ---------- champions celebration ---------- */
+function finalOf(g){const R=compute(g),m=M(g,"F"),p=M(g,"Fp"),me=R.f.w==R.s1.w,x=n(m.h),y=n(m.a);
+ const pen=x!==null&&x==y&&n(p.h)!==null?(me?p.h+"–"+p.a:p.a+"–"+p.h):"";
+ return {w:R.f.w,opp:me?R.s2.w:R.s1.w,s:me?x+"–"+y:y+"–"+x,pen,mv:mvpOf(g+"|F")}}
+function colorOf(c){const m=/var\((--[\w-]+)\)/.exec(c);return m?getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim():c}
+function confetti(cols){const cs=cols.map(colorOf).concat(["#f2c14e","#fff6cf","#ffffff","#f2c14e"]);
+ const cv=document.createElement("canvas");cv.className="confetti";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+ const x=cv.getContext("2d");if(!x){cv.remove();return}const dpr=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.scale(dpr,dpr);
+ const P=[];for(let i=0;i<200;i++){const s=i%2;P.push({x:s?W*.05:W*.95,y:H*.85,vx:(s?1:-1)*(2.5+Math.random()*7.5),vy:-(10+Math.random()*10),w:6+Math.random()*7,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cs[i%cs.length]})}
+ const t0=performance.now();(function f(t){x.clearRect(0,0,W,H);let alive=0;for(const p of P){p.vy+=.3;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<H+30){alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}}
+  if(alive&&t-t0<7000)requestAnimationFrame(f);else cv.remove()})(t0)}
+function closeCel(go){const ov=document.getElementById("cel");if(!ov)return;ov.classList.add("out");setTimeout(()=>ov.remove(),350);document.removeEventListener("keydown",celKey);
+ if(go){const s=document.getElementById("sec-"+go);if(s)setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"start"}),200)}}
+function celKey(e){if(e.key=="Escape")closeCel()}
+function celebrate(gs){gs=gs.filter(g=>CH[g]);if(!gs.length)return;closeCel();
+ const card=g=>{const f=finalOf(g),G=GR[g];return `<div class="celc" style="--c:${G.c}">${shirt(tshort(f.w),G.c)}<div class="cl1">بطل ${G.name}</div><div class="cl2">${esc(tname(f.w))}</div><div class="cl3">فاز في النهائي على ${esc(tname(f.opp))} <bdi dir="ltr">${f.s}</bdi>${f.pen?`<br>وحسمها بركلات الترجيح <bdi dir="ltr">${f.pen}</bdi>`:""}</div>${f.mv&&f.mv.top?`<div class="cl4">نجم النهائي: ${esc(f.mv.top.n)}</div>`:""}<button type="button" class="btn" data-celgo="${g}">طريق اللقب</button></div>`};
+ const ov=document.createElement("div");ov.id="cel";ov.className="cel";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","تتويج الأبطال");
+ ov.innerHTML=`<div class="beams" aria-hidden="true"></div><div class="celin"><div class="celcup">${CUP}</div><div class="celt">${gs.length>1?"تتويج الأبطال":"تتويج البطل"}</div><div class="celcards">${gs.map(card).join("")}</div><button type="button" class="celx" data-celx>متابعة</button></div>`;
+ document.body.appendChild(ov);
+ const aim=()=>{const c=ov.querySelector(".celcup"),b=ov.querySelector(".beams");if(c&&b){const r=c.getBoundingClientRect();b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top+r.height/2)+"px"}};aim();ov.querySelector(".celin").addEventListener("scroll",aim,{passive:true});
+ ov.addEventListener("click",e=>{const go=e.target.closest("[data-celgo]");if(go){closeCel(go.dataset.celgo);return}if(e.target.closest("[data-celx]")||e.target==ov||e.target.classList.contains("celin"))closeCel()});
+ document.addEventListener("keydown",celKey);ov.querySelector("[data-celx]").focus({preventScroll:true});
+ gs.forEach(g=>{try{localStorage.setItem("cel-"+g+"-"+CH[g],"1")}catch(e){}});
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)confetti(gs.map(g=>GR[g].c))}
+function autoCel(){if(window.LEAGUE_ADMIN||MODE!="view")return;const gs=GK.filter(g=>{if(!CH[g])return false;try{return !localStorage.getItem("cel-"+g+"-"+CH[g])}catch(e){return false}});if(gs.length)setTimeout(()=>celebrate(gs),900)}
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-cel]");if(c){e.stopPropagation();celebrate([c.dataset.cel])}},true);
 /* ---------- trophy + rays ---------- */
 let TR=null;
 function mountGL(){const c=document.getElementById("schoolcup");if(!c)return;if(!TR&&window.THREE){try{TR=makeTrophy(260,300)}catch(e){TR=false}}
